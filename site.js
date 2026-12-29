@@ -11,7 +11,14 @@ const labels = [['首页','Home'],['科普解读','Research stories'],['科研�
 let pubTab = 0, expanded = false;
 const heading = (i,sub) => '<h2>'+tr(labels[i])+(english?'':'<small>'+sub+'</small>')+'</h2>';
 const linkToPaper = p => p.url||'https://doi.org/'+p.doi;
-const paperFor = s => papers.find(p=>p.id===s.id);
+const sourceFor = s => papers.find(p=>p.id===s.id)||books.find(b=>b.id===s.id);
+function citation(p){
+  if(!books.includes(p))return '<strong>'+t('研究原文','Original research')+'</strong><p>'+p.title+'</p><p>'+p.authors+'</p>'+external(linkToPaper(p),'DOI '+p.doi);
+  const detail=p.isbn?' · ISBN '+p.isbn:'';
+  const info=p.url?external(p.url,t('专著摘要','Book abstract')):p.doi?external(linkToPaper(p),'DOI '+p.doi):external(profile,t('学院书目','Book list'));
+  return '<strong>'+t('解读专著','About the book')+'</strong><p>《'+p.title+'》</p><p>'+p.authors+' · '+p.journal+' · '+p.year+detail+'</p>'+
+    '<div class="book-links">'+info+(p.reviews||[]).map(r=>external(r.url,tr(r.label))).join('')+'</div>';
+}
 function render(){
   document.documentElement.lang=t('zh-CN','en');
   document.title=t('彭甲超 Jiachao Peng · 能源与环境经济学','Jiachao Peng · Energy and Environmental Economics');
@@ -53,7 +60,8 @@ function renderPubs(){
   document.querySelectorAll('[data-tab]').forEach((btn,i)=>btn.setAttribute('aria-pressed',pubTab===i));
   $('#publications-list').innerHTML=list.slice(0,expanded?list.length:4).map(p=>
     '<div class="publication"><time>'+p.year+'</time><div><h3>'+p.title+'</h3><p>'+p.authors+' · <em>'+p.journal+'</em></p></div>'+
-    external(p.doi?linkToPaper(p):profile,p.doi?t('原文','DOI'):t('学院书目','Book list'))+'</div>').join('')+
+    (pubTab&&p.id&&stories.some(s=>s.id===p.id)?'<a href="#story/'+p.id+'">'+t('科普解读','Read story')+icon('arrow')+'</a>':
+    external(p.doi?linkToPaper(p):profile,p.doi?t('原文','DOI'):t('学院书目','Book list')))+'</div>').join('')+
     (list.length>4?'<button id="expand">'+(expanded?t('收起','Show less'):t('展开其余 '+(list.length-4)+' 项','Show '+(list.length-4)+' more'))+icon('up')+'</button>':'');
   if(!expanded) $('#expand')?.classList.add('down');
 }
@@ -65,12 +73,12 @@ function openPanel(html,cls){
   ($('#query')||$('#dismiss')).focus({preventScroll:true});
 }
 function readStory(i,back=false){
-  const s=stories[i],p=paperFor(s);
+  const s=stories[i],p=sourceFor(s);
   openPanel('<article class="reader '+s.art+'">'+
     '<div class="reader-top">'+(back?'<button id="back">'+icon('arrow')+t('返回结果','Back to results')+'</button>':tr(s.topic))+'</div>'+
     '<h2 id="dialog-title">'+tr(s.title)+'</h2><p class="byline">'+p.journal+' · '+p.year+'</p>'+
     '<img src="'+s.art+'.webp" alt="">'+s.paras.map(para=>'<p>'+tr(para)+'</p>').join('')+
-    '<div class="citation"><strong>'+t('研究原文','Original research')+'</strong><p>'+p.title+'</p><p>'+p.authors+'</p>'+external(linkToPaper(p),'DOI '+p.doi)+'</div></article>','reading');
+    '<div class="citation">'+citation(p)+'</div></article>','reading');
   document.title=tr(s.title)+' · Jiachao Peng';
 }
 const storyIndex=()=>stories.findIndex(s=>location.hash==='#story/'+s.id);
@@ -113,11 +121,11 @@ function search(all=false,restore=false){
     document.querySelectorAll('[data-category]').forEach((btn,i)=>btn.setAttribute('aria-pressed',i===category));
     const rows=[stories,projects,papers,books].flatMap((group,i)=>group.flatMap((item,n)=>{
       if(category && category!==i+1) return [];
-      const s=i===0?paperFor(item):item;
+      const s=i===0?sourceFor(item):item;
       const source=JSON.stringify([item,s,cats[i+1],'彭甲超 Jiachao Peng']).toLowerCase();
       if(!terms.every(q=>source.includes(q))) return [];
       const text='<small>'+cats[i+1]+(s.year?' · '+s.year:'')+'</small><span>'+(i<2?tr(item.title):item.title)+'</span>';
-      return i===0?'<button data-story="'+n+'">'+text+icon('arrow')+'</button>':external(item.link||(s.doi?linkToPaper(s):profile),text);
+      return i===0?'<button data-story="'+n+'">'+text+icon('arrow')+'</button>':external(item.link||s.url||(s.doi?linkToPaper(s):profile),text);
     }));
     if(!catalog && !category && terms.every(q=>(email+' 联系方式 副教授 武汉工程大学 彭甲超 jiachao peng contact about 个人简介').includes(q)))rows.push('<a href="#about"><small>'+tr(labels[4])+'</small><span>彭甲超 · Jiachao Peng</span>'+icon('arrow')+'</a>');
     $('#matches').innerHTML='<p role="status">'+(rows.length?t('共 '+rows.length+' 条',rows.length+' results'):t('没有匹配的内容，试试“光伏”或“创新”。','No matches. Try “solar” or “innovation”.'))+'</p>'+rows.join('');

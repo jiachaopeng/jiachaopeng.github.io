@@ -36,7 +36,13 @@ const books = [
   {year:2025, title:'Advancing Carbon Reduction and Pollution Control Policies Management: Theoretical, Application, and Future Impacts', authors:'Jiachao Peng, Hui Wang & Le Wen', journal:'Frontiers Media'},
   {year:2025, title:'太阳能光伏扶贫项目减贫效率研究——基于中国8省52个贫困村的实证分析', authors:'李嘉欣、彭甲超、孟戈', journal:'中国财政经济出版社'},
   {year:2024, title:'Industrial Chain, Supply Chain and Value Chain in the Energy Industry: Opportunities and Challenges', authors:'Jiachao Peng, Le Wen, Jianzhong Xiao, Ming Yi & Mingyue (Selena) Sheng', journal:'MDPI Books',doi:'10.3390/books978-3-7258-1200-4'},
-  {year:2024, title:'中国天然气全产业链市场安全问题研究', authors:'肖建忠、彭甲超', journal:'人民出版社'},
+  {id:'gas', year:2024, title:'中国天然气全产业链市场安全问题研究', authors:'肖建忠、彭甲超', journal:'人民出版社',
+    isbn:'978-7-01-026614-5',
+    url:'https://www.researchgate.net/publication/385179538_zhongguotianranqiquanchanyelianshichanganquanwentiyanjiu_The_Market_Security_of_the_Entire_Natural_Gas_Industry_Chain_in_China',
+    reviews:[
+      {label:['成金华书评 · 华中师范大学学报（自然科学版）','Review by Jinhua Cheng (in Chinese)'],url:'https://journal.ccnu.edu.cn/zk/CN/abstract/abstract8868.shtml'},
+      {label:['付宏书评 · 湖北经济学院学报','Review by Hong Fu (in Chinese)'],url:'https://m.fx361.com/news/2025/0410/26693797.html'}
+    ]},
   {year:2023, title:'要素市场扭曲、市场势力与能源企业全要素生产率', authors:'彭甲超', journal:'中国财政经济出版社'},
   {year:2021, title:'长江经济带制造业绿色创新效率研究', authors:'易明、彭甲超、刘志高', journal:'中国社会科学出版社'},
   {year:2021, title:'长江经济带经济高质量发展测试研究', authors:'付书科、彭甲超等', journal:'中国地质大学出版社'},
@@ -58,6 +64,20 @@ const projects = [
   }
 ];
 const stories = [
+  {
+    id:'gas', art:'gas', icon:'book', topic:['天然气安全 · 专著','Gas security · Book'],
+    title:['全年天然气够用，为什么寒潮一来还会紧张？','Why can gas run short in a cold snap despite ample annual supply?'],
+    lead:['跟着一船液化天然气，从沿海接收站走到内陆城市，看看最冷那天的气能不能按时送到。','Follow a shipment of liquefied natural gas from a coastal terminal to an inland city on the coldest day of winter.'],
+    paras:[
+      ['假设一座城市平时每天用气 100 万立方米。一夜降温，第二天需要 130 万立方米。采购员说，全年合同里的气量足够。调度员却要问，明天多出来的 30 万立方米，从哪里来，走哪条管道，几点能到？','Imagine a city that normally uses a million cubic metres of gas a day. After a sudden drop in temperature, it needs 1.3 million tomorrow. The buyer has contracted enough gas for the year. The dispatcher still has three questions. Where will the extra 300,000 cubic metres come from? Which pipeline will carry it? When will it arrive?'],
+      ['这笔假设的用气账，正好说明了肖建忠和彭甲超为什么要把整条产业链放在一起研究。两人在《中国天然气全产业链市场安全问题研究》中，把国内气田的勘探开发、国际贸易、省际市场联系和居民与工业用气放进同一个问题里考察。','This hypothetical shortfall illustrates why Jianzhong Xiao and Jiachao Peng study the entire supply chain. Their book, The Market Security of the Entire Natural Gas Industry Chain in China, connects domestic gas exploration and production with international trade, links between provincial markets and the needs of households and industry.'],
+      ['先看气源。今天给气田追加勘探投资，要经过勘探、开发、投产，才能变成管道里的气。书中用计算机模拟这些环节如何相互影响。回到明天的寒潮，调度员首先得弄清楚，已经投产的气田还能增供多少。','Start at the gas field. New investment takes time to turn into flowing gas. The authors simulate how exploration, field development and production affect one another. For tomorrow’s cold snap, the dispatcher needs to know how much more gas existing fields can deliver.'],
+      ['再看海上。天然气冷却成液体后，体积大大缩小，便于装船远运，这就是液化天然气（LNG）。书中研究了运输距离、合同类型和计价方式等因素怎样影响中国进口 LNG。假如一船气下周才靠港，哪怕价格再合适，也赶不上明早的供暖高峰。','Cooling natural gas into a liquid shrinks its volume enough to ship it overseas. The book examines how distance, contract terms and pricing affect China’s imports of liquefied natural gas (LNG). Even a bargain cargo arriving next week will miss tomorrow morning’s heating peak.'],
+      ['假如船已经靠岸呢？液化天然气要在接收站重新变成气体，再通过管网送往内陆。如果通往这座城市的管道每天只能多送 20 万立方米，那么即使港口备足了气，仍有 10 万立方米得另想办法。当地储气设施能不能及时补上，就很关键。','What if the ship is already in port? The terminal turns LNG back into gas and sends it inland by pipeline. If the pipeline can carry only an extra 200,000 cubic metres a day, the city still needs another 100,000, even with plenty of gas at the coast. Can a nearby storage facility deliver it in time?'],
+      ['最后看谁在用气。居民需要供暖，工厂也要按期交货。如果一家工厂能把一部分生产挪到夜间，就可能错开早高峰。可调班要花钱，谁承担这笔成本？书中把各省的天然气市场连成一张网，研究哪些省份联系紧密，又从居民和工业用户的角度，分析用气分配规则如何影响双方的得失。','Households need heat and factories have orders to fill. A factory might ease the morning peak by moving a shift to the night. Who pays for that change? The authors map links between provincial gas markets and examine how rules for allocating gas affect the welfare of households and industrial users.'],
+      ['所以，下一次听到“今年的气够用”，还可以追问一句，最冷那天早上，家门口每小时能送来多少气？从全年总量换到具体地点、具体时段，就能看出问题究竟出在气源、运输、储备，还是用气安排上。','When you hear that there is enough gas for the year, ask how much can reach your neighbourhood each hour on the coldest morning. Choosing a particular place and time helps reveal whether the constraint lies in supply, transport, storage or when customers use gas.']
+    ]
+  },
   {
     id:'solar', art:'solar', icon:'leaf', topic:['能源转型','Energy transition'],
     title:['农户为什么愿意安装光伏板？','What makes rural families want to go solar?'],
